@@ -23,6 +23,11 @@ https://monster1025.github.io/wg-obfuscator-opkg/
 | `x64-k3.2` | `x64-3.2` | `linux-x64` |
 | `x86-k2.6` | `x86-2.6` | `linux-x86` |
 
+Additionally all other Linux builds from the upstream release are packaged with
+`Architecture` equal to the upstream variant name (`armv7-hf`, `riscv64`,
+`mips64`, `powerpc`, etc.). They are not part of standard Entware feeds, but can
+be used on custom opkg setups by adding `arch <variant> 10` to `opkg.conf`.
+
 ## Install on Keenetic with Entware
 
 Add the feed to `/opt/etc/opkg.conf` (or `echo ... >> /opt/etc/opkg.conf`):

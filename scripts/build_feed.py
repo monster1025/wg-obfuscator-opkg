@@ -37,6 +37,32 @@ ARCHES = [
     ("x86-k2.6", "x86-2.6", "x86"),
 ]
 
+# Remaining upstream Linux builds, packaged under their upstream variant name as
+# Architecture. They are not part of the standard Entware feed, but can be used
+# on custom opkg setups with an explicit `arch <name> 10` entry.
+EXTRA_VARIANTS = [
+    "armv6-softfp",
+    "armv7-hf",
+    "mipsel-mips1",
+    "mipsel-mips32",
+    "mipsel-mips32r2",
+    "mips-mips1",
+    "mips-mips32",
+    "mips-mips32r2",
+    "mips64",
+    "mips64el",
+    "mips64elr2",
+    "mips64r2",
+    "powerpc",
+    "ppc64le",
+    "riscv32",
+    "riscv64",
+    "s390x",
+]
+
+# (feed_dir, Architecture, upstream build suffix)
+ALL_BUILDS = ARCHES + [("extra", variant, variant) for variant in EXTRA_VARIANTS]
+
 
 def log(msg: str) -> None:
     print(msg, flush=True)
@@ -286,7 +312,7 @@ def main() -> int:
     cache_dir = Path(args.cache)
 
     entries: list[dict[str, str]] = []
-    for feed_dir, arch, suffix in ARCHES:
+    for feed_dir, arch, suffix in ALL_BUILDS:
         tarball = download_asset(tag, suffix, cache_dir)
         binary, config, license_text = read_upstream_files(tarball)
         meta = build_package(
