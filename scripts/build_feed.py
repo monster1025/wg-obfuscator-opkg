@@ -321,7 +321,7 @@ def main() -> int:
         entries.append(meta)
         log(f"built {meta['Filename']} ({feed_dir})")
 
-    packages = "\n".join(
+    packages = "\n\n".join(
         "\n".join(
             [
                 f"Package: {e['Package']}",
@@ -341,7 +341,7 @@ def main() -> int:
             ]
         )
         for e in entries
-    ) + "\n"
+    ) + "\n\n"
 
     (out_dir / "Packages").write_text(packages)
     with gzip.GzipFile(out_dir / "Packages.gz", "wb", mtime=0) as gz:
